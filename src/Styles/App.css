@@ -4,8 +4,10 @@
   box-sizing: border-box;
 }
 body {
-  /* background-color: var(--bg); */
-  background:linear-gradient(to right, rgb(1, 1, 26) , rgb(1, 36, 67));
+  background: linear-gradient(to right, rgb(1, 1, 26), rgb(1, 36, 67));
+}
+body::-webkit-scrollbar {
+  display: none;
 }
 .portfoliobody {
   width: 100%;
@@ -17,6 +19,8 @@ body {
   --ink1: #1a1814;
   --ink2: #8a8070;
   --ink3: #c84b2f;
+  --ink4: rgb(12, 226, 201);
+  --ink5: linear-gradient(to right, rgb(1, 1, 26), rgb(1, 36, 67));
 }
 button {
   border: none;
@@ -26,6 +30,13 @@ button {
   justify-content: center;
   align-items: center;
 }
+.row {
+  margin-left: 0;
+  margin-right: 0px;
+}
+.scroll-section {
+  scroll-margin-top: 80px;
+}
 .Homepage {
   margin-top: 72px;
   width: 100%;
@@ -34,19 +45,25 @@ button {
   gap: 8px;
   grid-template: repeat(12, 1fr);
 }
-.Aboutpage{
+.Aboutpage {
   width: 100%;
   padding: 15px;
-  background-color: rebeccapurple;
-  min-height: 100vh;
+  gap: 10px;
+}
+.Skillpage {
+  padding: 15px;
+  gap: 10px;
+}
+.Projectpage {
+  padding: 15px;
+  gap: 10px;
+}
+.Contactpage {
+  gap: 10px;
 }
 
 /* ===== Media For Mobile ===== */
 @media (min-width: 320px) {
-  .row {
-    margin-left: 0;
-    margin-right: 0px;
-  }
   nav {
     height: 72px;
     position: fixed;
@@ -55,8 +72,7 @@ button {
     top: 0;
     left: 0;
     z-index: 9999;
-    /* background-color: var(--bg); */
-    background:linear-gradient(to right, rgb(1, 1, 26) , rgb(1, 36, 67));
+    background: var(--ink5);
     width: 100%;
     border-bottom: 1px solid var(--ink2);
   }
@@ -103,20 +119,21 @@ button {
   }
   .logo-mark2 > h6 {
     font-size: 16px;
-    color: var(--ink1);
+    color: var(--ink4);
   }
   .logo-mark2 > span {
     font-size: 11px;
-    color: var(--ink2);
+    color: #ffffff;
   }
   .nav2 {
     font-size: 20px;
     justify-content: end;
+    color: var(--ink4);
   }
   .nav2 > span {
     padding: 8px;
     border-radius: 10px;
-    border: 1px solid rgb(90, 90, 0);
+    border: 1px solid rgba(255, 255, 255, 0.273);
   }
   .navlinks {
     display: none;
@@ -132,7 +149,7 @@ button {
     padding: 0;
     font-family: var(--navfont);
     border-right: 1px solid rgba(26, 24, 20, 0.1);
-    background-color: #ffffff;
+    background: var(--ink5);
   }
   .draweropen {
     left: 0;
@@ -140,7 +157,7 @@ button {
   .drawer > div {
     width: 100%;
     padding: 28px;
-    border-bottom: 1px solid rgba(26, 24, 20, 0.1);
+    border-bottom: 1px solid var(--ink2);
   }
   .drawer1,
   .drawer3 {
@@ -172,7 +189,7 @@ button {
   .drawer2 {
     height: 76%;
     gap: 8px;
-    color: #c84b2f;
+    color: var(--ink4);
     font-family: var(--bodyfont);
     font-weight: bold;
     font-size: 20px;
@@ -187,8 +204,7 @@ button {
     padding: 14px;
     transition: cubic-bezier(0.075, 0.82, 0.165, 1);
   }
-  .drawer2 > span:active,
-  .drawer2 > span:hover {
+  .drawer2 > span:is(:active, :hover) {
     background-color: #c84b2f16;
   }
   .drawer2 > span > span {
@@ -201,18 +217,17 @@ button {
   .drawer3 > div > span {
     height: 37px;
     width: 37px;
-    color: var(--ink1);
-    background-color: #8a80703b;
+    color: var(--ink2);
+    background-color: #ffffff18;
     border-radius: 10px;
   }
 
   /* ===== Home Page ===== */
   .home1 {
     grid-column: 1/12;
-    /* background-color: var(--ink1); */
-    /* background:linear-gradient(to right, rgb(1, 1, 26) , rgb(1, 36, 67)); */
     background-color: transparent;
-    backdrop-filter: blur(1250px);
+    backdrop-filter: blur(250px);
+    box-shadow: -1px -1px 5px rgba(255, 255, 255, 0.13);
     border-radius: 22px;
   }
   .home2 {
@@ -222,6 +237,7 @@ button {
   .home3 {
     grid-column: 1/12;
     background-color: transparent;
+    box-shadow: -1px -1px 5px rgba(255, 255, 255, 0.13);
     backdrop-filter: blur(1250px);
   }
   .hbox1 {
@@ -236,7 +252,7 @@ button {
     justify-content: start;
     padding-bottom: 10px;
   }
-  .hbox1 > p:first-child > div {
+  .hbox1 > p:first-child > span {
     height: 12px;
     width: 12px;
     border-radius: 50%;
@@ -254,7 +270,7 @@ button {
     color: #ffffff;
   }
   .hbox1 > p:last-child {
-    color: var(--ink2);
+    color: var(--ink4);
     font-size: clamp(14px, 3vw, 22px);
   }
   .home2 > div:first-child {
@@ -283,10 +299,9 @@ button {
     color: #ffffff;
   }
   .home2 p:last-child {
-    color: var(--ink2);
+    color: var(--ink4);
   }
   .home3 {
-    /* background-color: var(--ink3); */
     padding: 12px;
     border-radius: 22px;
   }
@@ -316,13 +331,360 @@ button {
     font-family: var(--navfont);
     font-size: 14px;
     font-weight: bold;
-    color: white;
+    color: rgb(255, 255, 255);
     border: 1px solid rgba(245, 245, 245, 0.737);
     gap: 5px;
   }
   .home3 > div:last-child > button:is(:hover, :active) {
     color: var(--ink3);
     background-color: whitesmoke;
+  }
+
+  /* ===== About Page ===== */
+  .about1 {
+    position: relative;
+  }
+  .about1 img {
+    height: 100%;
+    width: 100%;
+    object-fit: cover;
+  }
+  .about1::before {
+    content: "B.Sc.,Maths • 2025";
+    color: white;
+    font-size: 15px;
+    padding: 5px;
+    border-radius: 12px;
+    position: absolute;
+    bottom: 0;
+    right: 0;
+    background-color: transparent;
+    backdrop-filter: blur(50px);
+  }
+  .about2 {
+    padding: 15px;
+    font-family: var(--bodyfont);
+    font-weight: bolder;
+    background-color: transparent;
+    backdrop-filter: blur(250px);
+    border-radius: 22px;
+    color: var(--ink4);
+  }
+  .about2 h2 {
+    font-weight: 500;
+  }
+  .about2 > p:first-child {
+    justify-content: start;
+    color: var(--ink3);
+    padding-bottom: 10px;
+  }
+  .about2 p:first-child > span {
+    height: 2px;
+    width: 70px;
+    margin-right: 6px;
+    display: block;
+    background-color: var(--ink3);
+  }
+  table {
+    width: 100%;
+    margin: 15px 0px 15px 0px;
+  }
+  td {
+    padding: 10px;
+  }
+  table span {
+    color: var(--ink3);
+  }
+  .downloadi {
+    font-size: 24px;
+    padding-bottom: 4px;
+  }
+  .about2 button {
+    padding: 5px 14px 5px 14px;
+    font-weight: bold;
+    border-radius: 8px;
+    border: 1px solid var(--ink4);
+    background-color: transparent;
+    color: var(--ink4);
+  }
+  .about2 button:is(:hover, :active) {
+    background-color: var(--ink4);
+    color: var(--ink1);
+  }
+  /* ===== Skill Page ===== */
+  .skill1,
+  .skill2 {
+    padding: 15px;
+    border-radius: 22px;
+    width: 100%;
+    background-color: transparent;
+    backdrop-filter: blur(250px);
+  }
+  .skill1 > p:first-child {
+    color: var(--ink3);
+    justify-content: start;
+  }
+  .skill1 > p:first-child > span {
+    height: 2px;
+    width: 70px;
+    margin-right: 6px;
+    display: block;
+    background-color: var(--ink3);
+  }
+  .skill1 div {
+    display: flex;
+    flex-wrap: wrap;
+  }
+  .skill1 h6 {
+    width: 100%;
+  }
+  .skill1 h6,
+  h4 {
+    color: white;
+    margin-top: 10px;
+  }
+  .skill1 div > p {
+    display: inline;
+    position: relative;
+    font-size: 10px;
+    margin: 4px;
+    padding: 5px;
+    padding-left: 17px;
+    border-radius: 8px;
+    border: 1px solid black;
+    background-color: rgba(255, 255, 255, 0.154);
+    color: var(--ink4);
+  }
+  .skill1 div > p::before {
+    content: "";
+    height: 6px;
+    width: 6px;
+    position: absolute;
+    left: 8px;
+    top: 8px;
+    border-radius: 50%;
+    background-color: var(--ink3);
+  }
+  .skill2 {
+    flex-direction: column;
+  }
+  .skill2 > div {
+    margin-top: 50px;
+    width: 95%;
+    position: relative;
+    height: 8px;
+    border-radius: 10px;
+    border: 2px solid white;
+  }
+  .skill2 > div > span {
+    display: block;
+    position: absolute;
+    top: 0;
+    border-radius: 10px;
+    height: 100%;
+    background: linear-gradient(90deg, #7b00ff, #e400be);
+  }
+  .skill2 p {
+    position: absolute;
+    color: white;
+    top: -25px;
+    font-size: 14px;
+  }
+  .skill2 p:first-child {
+    left: 0;
+  }
+  .skill2 p:nth-child(2) {
+    right: 0;
+  }
+
+  /* ===== Project Page ===== */
+  .pjt1 {
+    background-color: transparent;
+    backdrop-filter: blur(250px);
+    border-radius: 22px;
+    padding: 15px;
+    flex-wrap: wrap;
+    justify-content: space-around;
+  }
+  .pjthd {
+    width: 100%;
+    padding-left: 15px;
+  }
+  .pjthd p span {
+    width: 70px;
+    height: 2px;
+    margin-right: 5px;
+    background-color: var(--ink3);
+    border-radius: 4px;
+  }
+  .pjthd p {
+    justify-content: start;
+    color: var(--ink3);
+  }
+  .pjthd h3 {
+    color: white;
+  }
+  .pjtcard {
+    font-family: var(--bodyfont);
+    border: 2px solid rgb(0, 0, 0);
+    border-radius: 22px;
+    display: flex;
+    flex-direction: column;
+    width: 290px;
+    position: relative;
+    margin-top: 15px;
+    overflow: hidden;
+    transition: 1.5s all;
+    box-shadow:
+      2px 2px 4px rgba(255, 255, 255, 0.272),
+      -2px -2px 4px rgba(255, 255, 255, 0.28);
+  }
+  .pjtcard:hover {
+    transform: scale(1.055);
+  }
+  .pjtcard > div:first-child {
+    /* height: 200px; */
+    width: 100%;
+    overflow: hidden;
+  }
+  .pjtcard > div:first-child img {
+    object-fit: contain;
+    border-radius: 0px;
+  }
+  .pjt-c-span {
+    padding: 3px 7px 3px 7px;
+    background-color: #c84b2f63;
+    border-radius: 5px;
+    font-size: 12px;
+    font-weight: bold;
+    margin-right: 10px;
+  }
+  .pjtcard > div:last-child {
+    padding: 5px 10px 20px 10px;
+    background-color: white;
+    border-top: 2px solid black;
+    height: 250px;
+  }
+  .pjtcard > div:last-child h5 {
+    color: var(--ink1);
+    padding-top: 5px;
+    font-weight: 600;
+    font-size: 18px;
+    color: var(--ink3);
+  }
+  .pjtcard p {
+    margin-top: 10px;
+    font-size: 14px;
+    color: var(--ink2);
+  }
+  .pjtbtnbox {
+    position: absolute;
+    bottom: 20px;
+    left: 40px;
+  }
+  .pjtcard button {
+    padding: 3px 15px 3px 15px;
+    background-color: rgba(12, 226, 201, 0.232);
+    margin: 10px 15px -5px 0px;
+    border-radius: 9px;
+    gap: 10px;
+    border: 1px solid var(--ink2);
+  }
+  .pjtcard button:is(:active, :hover) {
+    background-color: var(--ink4);
+  }
+
+  /* ===== Contact Page ===== */
+  .Contactpage > div {
+    padding: 25px;
+    border-radius: 22px;
+    display: flex;
+    flex-direction: column;
+  }
+  .contact1 {
+    background-color: var(--ink1);
+    border-top-left-radius: 22px;
+    border-top-right-radius: 22px;
+    padding: 15px;
+    position: relative;
+  }
+  .contact1 > h5 {
+    padding-top: 30px;
+    color: white;
+    font-weight: bolder;
+  }
+  .contact1 > h5 > span {
+    color: var(--ink3);
+  }
+  .contact1 > div {
+    justify-content: start;
+    gap: 20px;
+    margin-top: 20px;
+  }
+  .contact1 div > span {
+    height: 35px;
+    width: 35px;
+    color: var(--ink4);
+    font-size: 22px;
+    border-radius: 8px;
+    background-color: #8a80704a;
+  }
+  .contact1 div > p {
+    color: white;
+  }
+  .contact1 div > p > span {
+    font-weight: bolder;
+    font-size: 15px;
+    color: var(--ink3);
+  }
+  .contact1 div:last-child {
+    gap: 15px;
+    justify-content: start;
+  }
+  .titcnt {
+    position: absolute;
+    top: 15px;
+    left: 15px;
+    gap: 5px;
+    color: var(--ink3);
+  }
+  .titcnt > span {
+    height: 2px;
+    width: 70px;
+    display: block;
+    background-color: var(--ink3);
+  }
+
+  .contact2 {
+    background-color: rgb(255, 255, 255);
+    border-bottom-left-radius: 22px;
+    border-bottom-right-radius: 22px;
+    padding: 15px;
+  }
+  .contact2 label {
+    font-family: var(--bodyfont);
+    font-size: 14px;
+    padding-bottom: 5px;
+    font-weight: bold;
+    color: var(--ink1);
+  }
+  input,
+  textarea {
+    width: 100%;
+    border: 1px solid var(--ink2);
+    outline: none;
+    padding: 6px 0px 6px 10px;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: 400;
+  }
+  .contact2 button {
+    padding: 4px 12px 4px 12px;
+    margin-left: 10px;
+    margin-top: 5px;
+    border-radius: 8px;
+    background-color: var(--ink1);
+    color: var(--ink4);
   }
 }
 
@@ -346,11 +708,11 @@ button {
     padding: 2px 10px 2px 10px;
     border-radius: 8px;
     font-family: var(--navfont);
-    font-size: 13px;
+    font-size: clamp(13px, 1.5vw, 16px);
     font-weight: 600;
     letter-spacing: 0.06em;
     text-transform: uppercase;
-    color: var(--ink2);
+    color: var(--ink4);
     transition: 0.3s all;
   }
   .navlinks > span:is(:hover, :active) {
@@ -361,7 +723,7 @@ button {
     content: "";
     position: absolute;
     padding: 10px;
-    background-color: var(--ink3);
+    background-color: var(--ink4);
     border-radius: 50%;
     top: -8px;
     right: -8px;
@@ -414,17 +776,87 @@ button {
     padding-bottom: 7px;
     padding-left: 23px;
     padding-right: 23px;
-    background-color: rgba(255, 255, 255, 0.199);
-    border-radius: 5px;
-    font-family: var(--navfont);
     font-size: 17px;
-    font-weight: bold;
-    color: white;
-    border: 1px solid rgba(245, 245, 245, 0.737);
     gap: 10px;
   }
-  .home3 > div:last-child > button:is(:hover, :active) {
+  /* ===== About Page ===== */
+  .Aboutpage {
+    padding: 40px;
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    grid-template-rows: repeat(12 1fr);
+  }
+  .about1 {
+    padding: 0px;
+    grid-row: 1/12;
+    width: 100%;
+    grid-column: 1/6;
+  }
+  .about2 {
+    padding: 20px;
+    width: 100%;
+    grid-row: 1/12;
+    grid-column: 6/13;
+  }
+  .about2 > h2 {
+    font-weight: bold;
+    font-size: 24px;
     color: var(--ink3);
-    background-color: whitesmoke;
+  }
+  .about2 p:nth-child(3) {
+    font-size: clamp(12px, 1.8vw, 22px);
+  }
+
+  /* ===== Skill Page ===== */
+  .Skillpage {
+    padding: 40px;
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+  }
+  .skill1 {
+    grid-column: 1/6;
+    width: 100%;
+  }
+  .skill2 {
+    grid-column: 6/13;
+    width: 100%;
+  }
+  .skill1 div p {
+    font-size: 15px;
+  }
+  .skill1 div > p::before {
+    top: 12px;
+  }
+
+  /* ===== Project Page ===== */
+  .Projectpage {
+    padding: 40px;
+  }
+
+  /* ===== Contact Page ===== */
+  .Contactpage > div {
+    width: 100%;
+    flex-direction: row;
+  }
+  .contact1 {
+    width: 40%;
+    border-top-right-radius: 0px;
+    border-bottom-left-radius: 22px;
+  }
+  .contact2 {
+    width: 60%;
+    border-bottom-left-radius: 0px;
+    border-top-right-radius: 22px;
+  }
+  .contact1 > h5 {
+    color: white;
+    font-weight: bolder;
+    padding: 30px 0px 0px 15px;
+  }
+  .contact1 > div {
+    justify-content: start;
+    gap: 20px;
+    margin-left: 40px;
+    margin-top: 20px;
   }
 }

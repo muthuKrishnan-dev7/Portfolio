@@ -4,11 +4,11 @@ import { IoPaperPlaneOutline } from "react-icons/io5";
 
 export default function Home() {
   return (
-    <div className="Homepage">
+    <div className="Homepage scroll-section" id="Home">
       <div className="home1">
         <div className="hbox1">
           <p className="flexbox">
-            <div></div>AVAILABLE FOR WORK
+            <span></span>AVAILABLE FOR WORK
           </p>
           <h2>
             <span>MUTHU</span> <br />
@@ -41,14 +41,28 @@ export default function Home() {
           </div>
           {/* <span className="hline"></span> */}
           <div className="flexbox">
-            1+ <br /> <span>CLIENT PROJECTS</span>
+            1+ <br /> <span>FULLSTACK</span>
           </div>
         </div>
         <div className="flexbox">
-          <button className="flexbox">
+          <button
+            className="flexbox"
+            onClick={() =>
+              document
+                .getElementById("Project")
+                .scrollIntoView({ behavior: "smooth" })
+            }
+          >
             <FaEye /> View Work
           </button>
-          <button className="flexbox">
+          <button
+            className="flexbox"
+            onClick={() =>
+              document
+                .getElementById("Contact")
+                .scrollIntoView({ behavior: "smooth" })
+            }
+          >
             <IoPaperPlaneOutline /> Contact
           </button>
         </div>

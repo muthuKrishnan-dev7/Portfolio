@@ -12,7 +12,19 @@ import { GoArrowUpRight } from "react-icons/go";
 export default function Navbar() {
   let [drawer, setdrawer] = useState(false);
 
-  console.log(drawer);
+  const Hire = () => {
+    const phoneNumber = "917418601571";
+    const Fullmsg = "Enquiry For Hiring";
+    const url = `https://wa.me/${phoneNumber}?text=${encodeURIComponent(Fullmsg)}`;
+    window.open(url, "_blank");
+  };
+
+  const Whatsapp = () => {
+    const phoneNumber = "917418601571";
+    const Fullmsg = "Whatsapp Message";
+    const url = `https://wa.me/${phoneNumber}?text=${encodeURIComponent(Fullmsg)}`;
+    window.open(url, "_blank");
+  };
 
   return (
     <nav className="row">
@@ -32,12 +44,52 @@ export default function Navbar() {
           <FaBars onClick={() => setdrawer(true)} />
         </span>
         <div className="navlinks">
-          <span>Home</span>
-          <span>About</span>
-          <span>Skill</span>
-          <span>Projects</span>
-          <span>Contact</span>
-          <span className="hirelink">
+          <span
+            onClick={() =>
+              document
+                .getElementById("Home")
+                .scrollIntoView({ behavior: "smooth" })
+            }
+          >
+            Home
+          </span>
+          <span
+            onClick={() =>
+              document
+                .getElementById("About")
+                .scrollIntoView({ behavior: "smooth" })
+            }
+          >
+            About
+          </span>
+          <span
+            onClick={() =>
+              document
+                .getElementById("Skill")
+                .scrollIntoView({ behavior: "smooth" })
+            }
+          >
+            Skill
+          </span>
+          <span
+            onClick={() =>
+              document
+                .getElementById("Project")
+                .scrollIntoView({ behavior: "smooth" })
+            }
+          >
+            Projects
+          </span>
+          <span
+            onClick={() =>
+              document
+                .getElementById("Contact")
+                .scrollIntoView({ behavior: "smooth" })
+            }
+          >
+            Contact
+          </span>
+          <span className="hirelink" onClick={Hire}>
             <GoArrowUpRight className="hirearrow" />
             Hire me
           </span>
@@ -52,31 +104,71 @@ export default function Navbar() {
           </span>
         </div>
         <div className="drawer2 flexbox">
-          <span className="flexbox" onClick={() => setdrawer(false)}>
-            <span className="flexbox">
+          <span
+            className="flexbox"
+            onClick={() => {
+              setdrawer(false);
+              document
+                .getElementById("Home")
+                .scrollIntoView({ behavior: "smooth" });
+            }}
+          >
+            <span>
               <ImHome3 />
             </span>
             Home
           </span>
-          <span className="flexbox" onClick={() => setdrawer(false)}>
+          <span
+            className="flexbox"
+            onClick={() => {
+              setdrawer(false);
+              document
+                .getElementById("About")
+                .scrollIntoView({ behavior: "smooth" });
+            }}
+          >
             <span className="flexbox">
               <IoPerson />
             </span>
             About
           </span>
-          <span className="flexbox" onClick={() => setdrawer(false)}>
+          <span
+            className="flexbox"
+            onClick={() => {
+              setdrawer(false);
+              document
+                .getElementById("Skill")
+                .scrollIntoView({ behavior: "smooth" });
+            }}
+          >
             <span className="flexbox">
               <AiFillThunderbolt />
             </span>
             SKills
           </span>
-          <span className="flexbox" onClick={() => setdrawer(false)}>
+          <span
+            className="flexbox"
+            onClick={() => {
+              setdrawer(false);
+              document
+                .getElementById("Project")
+                .scrollIntoView({ behavior: "smooth" });
+            }}
+          >
             <span className="flexbox">
               <MdWindow />
             </span>
             Projects
           </span>
-          <span className="flexbox" onClick={() => setdrawer(false)}>
+          <span
+            className="flexbox"
+            onClick={() => {
+              setdrawer(false);
+              document
+                .getElementById("Contact")
+                .scrollIntoView({ behavior: "smooth" });
+            }}
+          >
             <span className="flexbox">
               <BsEnvelope />
             </span>
@@ -85,16 +177,26 @@ export default function Navbar() {
         </div>
         <div className="drawer3 flexbox">
           <div className="drawericons flexbox">
-            <span className="flexbox">
+            <span
+              className="flexbox"
+              onClick={() =>
+                window.open("https://github.com/muthuKrishnan-dev7")
+              }
+            >
               <FaGithub />
             </span>
-            <span className="flexbox">
+            <span
+              className="flexbox"
+              onClick={() =>
+                window.open("https://www.linkedin.com/in/muthukrishnan514/")
+              }
+            >
               <FaLinkedin />
             </span>
             <span className="flexbox">
               <FaInstagram />
             </span>
-            <span className="flexbox">
+            <span className="flexbox" onClick={Whatsapp}>
               <FaWhatsapp />
             </span>
           </div>
