@@ -526,70 +526,65 @@ button {
   }
   .pjtcard {
     font-family: var(--bodyfont);
-    border: 2px solid rgb(0, 0, 0);
+    border: 1px solid rgb(255, 255, 255);
     border-radius: 22px;
     display: flex;
+    justify-content: center;
+    align-items: center;
     flex-direction: column;
     width: 290px;
-    position: relative;
+    padding: 10px;
     margin-top: 15px;
-    overflow: hidden;
     transition: 1.5s all;
-    box-shadow:
-      2px 2px 4px rgba(255, 255, 255, 0.272),
-      -2px -2px 4px rgba(255, 255, 255, 0.28);
   }
   .pjtcard:hover {
     transform: scale(1.055);
   }
-  .pjtcard > div:first-child {
-    /* height: 200px; */
-    width: 100%;
-    overflow: hidden;
-  }
-  .pjtcard > div:first-child img {
+  .pjtcard > img {
+    height: 80px;
+    width: 80px;
+    margin: 10px;
     object-fit: contain;
-    border-radius: 0px;
   }
-  .pjt-c-span {
-    padding: 3px 7px 3px 7px;
-    background-color: #c84b2f63;
-    border-radius: 5px;
-    font-size: 12px;
+  .pjtcard>h5{
+    color: var(--ink4);
     font-weight: bold;
-    margin-right: 10px;
   }
-  .pjtcard > div:last-child {
-    padding: 5px 10px 20px 10px;
-    background-color: white;
-    border-top: 2px solid black;
-    height: 250px;
+  .pjtcard>p{
+    color: white;
+    text-align: center;
   }
-  .pjtcard > div:last-child h5 {
-    color: var(--ink1);
-    padding-top: 5px;
-    font-weight: 600;
-    font-size: 18px;
-    color: var(--ink3);
+  .spandiv{
+    display: flex;
+    /* justify-content: center; */
+    align-items: center;
+    flex-wrap: wrap;
+    gap:10px;
   }
-  .pjtcard p {
-    margin-top: 10px;
+  .spandiv>span{
+    padding: 5px 8px 5px 8px;
     font-size: 14px;
-    color: var(--ink2);
+    font-weight: bold;;
+    border-radius: 8px;
+    border: 0.5px solid white;
+    background-color:transparent;
+    backdrop-filter: blur(100px);
+    color: var(--ink4);
   }
-  .pjtbtnbox {
-    position: absolute;
-    bottom: 20px;
-    left: 40px;
+  .pjtcard>div{
+    margin: 10px;
   }
-  .pjtcard button {
-    padding: 3px 15px 3px 15px;
+  .btndiv button {
+    padding: 3px 20px 3px 20px;
+    color: white;
     background-color: rgba(12, 226, 201, 0.232);
-    margin: 10px 15px -5px 0px;
+    margin: 0px 15px 0px 0px;
     border-radius: 9px;
-    gap: 10px;
     border: 1px solid var(--ink2);
   }
+  .btni{
+    margin-left: 5px;
+    }
   .pjtcard button:is(:active, :hover) {
     background-color: var(--ink4);
   }

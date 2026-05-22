@@ -55,45 +55,36 @@ export default function Project() {
       <div className="pjt1 flexbox">
         <div className="pjthd">
           <p className="flexbox">
-            {" "}
             <span></span> WORK
           </p>
           <h3>FEATURED PROJECTS</h3>
         </div>
-        {project.map(function (item, index) {
-          return (
-            <div className="pjtcard" key={index}>
-              <div>
-                <img src={item.images} alt="" />
-              </div>
-              <div>
-                <h5>{item.title}</h5>
-                {item.tech.map((t, i) => (
-                  <span className="pjt-c-span" key={i}>
-                    {t}
-                  </span>
-                ))}
-                <p>{item.desc}</p>
-                <div className="flexbox pjtbtnbox">
-                  <button
-                    className="flexbox"
-                    onClick={() => window.open(item.code, "_blank")}
-                  >
-                    <BsBoxArrowUpRight />
-                    Code
-                  </button>
-                  <button
-                    className="flexbox"
-                    onClick={() => window.open(item.live, "_blank")}
-                  >
-                    <FaGithub />
-                    Live
-                  </button>
-                </div>
-              </div>
-            </div>
-          );
-        })}
+        <div className="pjtcard">
+          <img src={rbac} alt="" />
+          <h5>RBAC Ecommerce</h5>
+          <p>
+            Lorem, ipsum dolor sit amet consectetur adipisicing elit. Labore et
+            expedita aut, vel nam suscipit ea modi iure quidem? Atque
+            exercitationem aut.
+          </p>
+          <div className="spandiv">
+            <span>HTML</span>
+            <span>CSS</span>
+            <span>JavaScript</span>
+            <span>ReactJs</span>
+            <span>Bootstrap</span>
+          </div>
+          <div className="btndiv">
+            <button>
+              Code
+              <BsBoxArrowUpRight className="btni" />
+            </button>
+            <button>
+              Live
+              <FaGithub className="btni" />
+            </button>
+          </div>
+        </div>
       </div>
     </div>
   );
